@@ -145,6 +145,11 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - name: Install FFmpeg
+        uses: federicocarboni/setup-ffmpeg@v3
+        with:
+          ffmpeg-version: release
+
       - run: go test -coverprofile=coverage.txt ./...
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v5
